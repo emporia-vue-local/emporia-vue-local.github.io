@@ -57,12 +57,19 @@ preferences:
 wifi:
   ssid: !secret wifi_ssid
   password: !secret wifi_password
+  # The AP option will make the device broadcast an access point (AP) when the specified Wi-Fi cannot be reached.
+  # ⚠ SECURITY WARNING: Not specifying a password here will allow anyone who can see this AP to reconfigure your device!
+  ap:
+    password: !secret wifi_password
   {{#vue3}}
   on_connect:
     - light.turn_on: wifi_led
   on_disconnect:
     - light.turn_off: wifi_led
   {{/vue3}}
+
+# This option along with the "ap" option allows a user to reconfigure the Wi-Fi connection.
+captive_portal:
 
 {{#vue2}}
 output:
