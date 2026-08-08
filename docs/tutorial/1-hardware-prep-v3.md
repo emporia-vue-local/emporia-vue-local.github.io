@@ -25,12 +25,19 @@ Once inside, there are five test point pads involved to flash the Vue 3:
 
 ![closeup of the debug header pinout](./vue3-headers.jpeg)
 
-[See the original thread](https://github.com/emporia-vue-local/esphome/discussions/264) for additional tips/instructions.
+Using a BDM frame, a soldering iron, or something similar, connect the gold contacts on your board as follows:
 
-Connect your USB serial's RX pin to the test point the board labels as RXD/TP3 (this is actually the ESP32's TXD0 pin)
-and your serial's TX pin to the test point the board labels TXD/TP4 (this is actually the ESP32's RXD0 pin).
+| Label # | Connect to                 |
+|---------|----------------------------|
+| 1       | GND                        |
+| 2       | 3.3V                       |
+| 3       | GND                        |
+| 4       | your UART adaptor's TX pin |
+| 5       | your UART adaptor's RX pin |
 
-Connect the USB serial's GND to the board's GND/TP5. Connect the plated through-hole "ring" (labeled IO0 in the picture, no label on the board itself) to ground with a jumper wire.
+[See the original thread](https://github.com/emporia-vue-local/esphome/discussions/264) for additional tips/instructions, or [this set of tips](https://github.com/emporia-vue-local/esphome/discussions/427) on how to use a BDM frame together with aligator clips to make it easier.
+
+The RX & TX pins can be confusing, even for people with lots of experience in this kind of thing. If your board powers up but is not being discovered, it's often worth to try and fix it by flipping the RX & TX.
 
 ## Connect power
 
