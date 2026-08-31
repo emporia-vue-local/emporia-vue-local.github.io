@@ -19,8 +19,8 @@ api:
     key: !secret api_key
 {{#vue2}}
   # (optional) add this to the shared API config above for buzzer features
-  services:
-    - service: play_rtttl
+  actions:
+    - action: play_rtttl
       variables:
         song_str: string
       then:
